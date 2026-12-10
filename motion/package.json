@@ -18,7 +18,9 @@
     "music": "tsx scripts/generate-music.ts",
     "sites:stills": "tsx scripts/render-sites.ts stills",
     "sites:preview": "tsx scripts/render-sites.ts preview",
-    "sites:render": "tsx scripts/render-sites.ts final"
+    "sites:render": "tsx scripts/render-sites.ts final",
+    "sites:narration": "tsx scripts/build-sites-narration.ts",
+    "sites:verify": "tsx scripts/verify-sites-narration.ts"
   },
   "dependencies": {
     "@fontsource/manrope": "5.3.0",

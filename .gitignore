@@ -13,4 +13,5 @@ __pycache__/
 motion/.venv-narration/
 !motion/public/audio/narration-voz-a-v02.wav
 !motion/public/audio/music-original-v01.wav
+!motion/public/audio/sites-narration-voz-a-v01.wav
 motion/.models/

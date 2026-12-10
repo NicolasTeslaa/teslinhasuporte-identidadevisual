@@ -4,17 +4,19 @@ React + TypeScript + Remotion. **60 segundos, 1080×1920, 30 FPS**, oito cenas i
 
 ## Comercial de criação de sites
 
-A composição `TeslinhaSites` é um vídeo separado de 41 segundos em 1080×1920, 30 FPS. Segue a sequência e o ritmo do prompt “motion 044” fornecido pelo usuário, com a paleta e a logo da Teslinha. As oito telas de sites foram desenhadas como exemplos demonstrativos; não representam clientes reais. O vídeo usa música instrumental e não tem locução. Termina com “Peça seu site à Teslinha Suporte” e o WhatsApp (11) 91024-6542.
+A composição `TeslinhaSites` é um vídeo separado de 41 segundos em 1080×1920, 30 FPS. Segue a sequência e o ritmo do prompt “motion 044” fornecido pelo usuário, com a paleta e a logo da Teslinha. As oito telas de sites foram desenhadas como exemplos demonstrativos; não representam clientes reais. A versão final usa locução original na voz sintética A da Teslinha e música reduzida durante as falas. Termina com “Peça seu site à Teslinha Suporte” e o WhatsApp (11) 91024-6542.
 
 ```bash
 npm run sites:stills   # quadros para revisão em ../out/sites-stills/
 npm run sites:preview  # prévia em 540×960
+npm run sites:narration -- --synthesize  # regenera a voz A com o modelo local
 npm run sites:render   # MP4 final em ../out/video.mp4
+npm run sites:verify   # confere as oito falas no áudio exportado
 ```
 
-O storyboard está em `src/sites/storyboard.ts`, as cenas em `src/sites/SitesAd.tsx` e as interfaces demonstrativas em `src/sites/SiteDemo.tsx`. As saídas em `out/` não são versionadas. As fontes Bricolage Grotesque e Instrument Serif são carregadas por `@remotion/google-fonts`; mantenha acesso à rede para a primeira renderização desta composição.
+O storyboard está em `src/sites/storyboard.ts`, as cenas em `src/sites/SitesAd.tsx`, as interfaces demonstrativas em `src/sites/SiteDemo.tsx` e as falas em `src/sites/narration.ts`. O WAV final fica em `public/audio/sites-narration-voz-a-v01.wav`. O áudio do vídeo Miny de referência não foi usado. As saídas em `out/` não são versionadas. As fontes Bricolage Grotesque e Instrument Serif são carregadas por `@remotion/google-fonts`; mantenha acesso à rede para a primeira renderização desta composição.
 
-Validação da exportação de 10/12/2026: 40 testes Node passaram, TypeScript passou, quadros das 16 cenas e dos cortes foram inspecionados, e o MP4 decodificou integralmente. `ffprobe` confirmou 1230 quadros, H.264, 1080×1920, 30 FPS, duração de 41,003 s e áudio AAC estéreo. A faixa final mediu −26,1 LUFS integrados com pico verdadeiro de −16,5 dBFS.
+O roteiro, as janelas de fala, a reprodução da voz A e a validação do áudio constam em [SITES-NARRATION.md](SITES-NARRATION.md). A versão sem locução foi preservada localmente em `out/sites-sem-locucao-v01.mp4`.
 
 ## Executar
 

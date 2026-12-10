@@ -5,6 +5,7 @@ import {AbsoluteFill, Easing, Html5Audio, interpolate, staticFile, useCurrentFra
 import {brand, colors, audioConfig} from '../config';
 import {SiteDemo} from './SiteDemo';
 import {findSiteScene, SITE_SCENES, SITES_FRAMES, SiteScene} from './storyboard';
+import {SITE_NARRATION_CUES, SITE_NARRATION_SOURCE} from './narration';
 
 const {fontFamily:BR}=loadBrico('normal',{weights:['800'],subsets:['latin','latin-ext']});
 const {fontFamily:SERIF}=loadSerif('italic',{weights:['400'],subsets:['latin','latin-ext']});
@@ -113,11 +114,15 @@ export function SiteFrame({frame}: {frame:number}) {
   </AbsoluteFill>;
 }
 
-export function SitesAd() {
+export function SitesAd({narration=true}: {narration?:boolean}) {
   const frame=useCurrentFrame();
-  return <AbsoluteFill><SiteFrame frame={frame}/><Html5Audio src={staticFile(audioConfig.music!)} loop volume={sitesMusicVolume}/></AbsoluteFill>;
+  return <AbsoluteFill><SiteFrame frame={frame}/><Html5Audio src={staticFile(audioConfig.music!)} loop volume={f=>sitesMusicVolume(f,narration)}/>{narration&&<Html5Audio src={staticFile(SITE_NARRATION_SOURCE)} volume={1}/>}</AbsoluteFill>;
 }
 
-export function sitesMusicVolume(frame:number): number {
-  return interpolate(frame,[0,45,SITES_FRAMES-45,SITES_FRAMES-1],[0,.55,.55,0],clamp);
+export function sitesMusicVolume(frame:number,narration=false): number {
+  const fade=interpolate(frame,[0,45,SITES_FRAMES-45,SITES_FRAMES-1],[0,1,1,0],clamp);
+  if(!narration)return .55*fade;
+  let voicePresence=0;
+  for(const cue of SITE_NARRATION_CUES)voicePresence=Math.max(voicePresence,interpolate(frame,[cue.from-6,cue.from,cue.to,cue.to+9],[0,1,1,0],clamp));
+  return (.28-.14*voicePresence)*fade;
 }
