@@ -55,6 +55,8 @@ O escopo institucional completo está em [docs/empresa.md](docs/empresa.md). Ele
 
 O projeto executável do comercial vertical de 60 segundos da Teslinha Suporte está em [`motion/`](motion/README.md), com React, TypeScript, Remotion, oito cenas independentes, logo oficial, fontes locais e efeitos sonoros originais. O roteiro foi aprovado em 23/10/2026.
 
+O mesmo projeto contém a composição `TeslinhaSites`, um comercial separado de 41 segundos sobre criação de sites, inspirado no prompt “motion 044” fornecido pelo usuário. O MP4 final é gerado em `out/video.mp4` com `cd motion && npm run sites:render`.
+
 ```bash
 cd motion
 npm ci

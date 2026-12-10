@@ -22,7 +22,7 @@ const serveUrl=await bundle({entryPoint:resolve('src/index.ts')});
 const browser=await openBrowser('chrome',{logLevel:'error'});
 try {
   const compositions=await getCompositions(serveUrl,{puppeteerInstance:browser,inputProps:renderProps});
-  assert.equal(compositions.length,9,'Registrar comercial e oito cenas independentes.');
+  assert.equal(compositions.length,10,'Registrar dois comerciais e oito cenas independentes.');
   const composition=await selectComposition({serveUrl,id:'TeslinhaCommercial',puppeteerInstance:browser,inputProps:renderProps});
   assert.equal(composition.durationInFrames,1800,'Timeline real deve durar 1800 frames.');
   if(mode==='stills') {
